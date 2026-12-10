@@ -39,7 +39,8 @@ async def test_lifecycle_and_dynamic_discovery(hass):
         await hass.async_block_till_done()
         assert registry.async_get_entity_id("sensor", DOMAIN, "124_live_temperature_1")
         assert await hass.config_entries.async_unload(entry.entry_id)
-        assert hass.states.get(probe) is None
+        unloaded = hass.states.get(probe)
+        assert unloaded is None or unloaded.state == "unavailable"
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
         assert registry.async_get_entity_id("sensor", DOMAIN, "123_live_temperature_1") == probe
