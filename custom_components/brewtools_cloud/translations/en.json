@@ -1,0 +1,618 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Brewtools Cloud",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Replace API key",
+        "description": "Enter a replacement key for the same Brewtools account.",
+        "data": {
+          "api_key": "Replacement API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change API key",
+        "description": "Enter a new token for the same Brewtools account.",
+        "data": {
+          "api_key": "New API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key is invalid or does not have access.",
+      "cannot_connect": "Could not connect to Brewtools Cloud.",
+      "rate_limited": "The API request limit was reached."
+    },
+    "abort": {
+      "already_configured": "Brewtools Cloud is already configured.",
+      "reauth_successful": "The API key was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Brewtools Cloud options",
+        "menu_options": {
+          "polling": "Polling intervals",
+          "choose_system": "Device write access"
+        }
+      },
+      "choose_system": {
+        "title": "Select device",
+        "data": {
+          "system_id": "Device"
+        }
+      },
+      "control": {
+        "title": "Device write access",
+        "description": "Enter the operating limits for this device before allowing writes.",
+        "data": {
+          "enabled": "Enable write access",
+          "temperature_min": "Minimum target temperature",
+          "temperature_max": "Maximum target temperature",
+          "pressure_min": "Minimum target pressure",
+          "pressure_max": "Maximum target pressure"
+        }
+      },
+      "polling": {
+        "title": "Polling intervals",
+        "data": {
+          "fcs_interval": "FCS online (seconds)",
+          "btos_active_interval": "BTOS active (seconds)",
+          "idle_interval": "BTOS idle, offline and discovery (seconds)"
+        }
+      }
+    },
+    "error": {
+      "bounds_required": "Enter all operating limits before enabling write access.",
+      "bounds_order": "A minimum may not exceed its maximum."
+    },
+    "abort": {
+      "no_systems": "No compatible device is currently available."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "live_temperature_selected_sensor_value": {
+        "name": "Control temperature"
+      },
+      "live_temperature_1": {
+        "name": "Probe 1"
+      },
+      "live_temperature_2": {
+        "name": "Probe 2"
+      },
+      "live_temperature_density_sensor": {
+        "name": "Density probe temperature"
+      },
+      "live_pressure": {
+        "name": "Tank pressure"
+      },
+      "live_pressure_setpoint": {
+        "name": "Target pressure"
+      },
+      "live_density_value": {
+        "name": "Specific gravity"
+      },
+      "live_density_manual_entry": {
+        "name": "Manual gravity"
+      },
+      "live_temperature_selected_sensor_idx": {
+        "name": "Control probe index"
+      },
+      "live_state_relay_4_polarity": {
+        "name": "Relay polarity"
+      },
+      "system_qp_current_step": {
+        "name": "Fermentation step"
+      },
+      "system_qp_total_steps": {
+        "name": "Fermentation step count"
+      },
+      "live_calculated_tank_volume": {
+        "name": "Tank volume"
+      },
+      "live_agitator_rpm": {
+        "name": "Agitator speed"
+      },
+      "system_qp_elapsed_hours": {
+        "name": "Elapsed fermentation time"
+      },
+      "system_qp_total_time_hours": {
+        "name": "Planned fermentation time"
+      },
+      "system_firmware_package_version": {
+        "name": "Firmware version"
+      },
+      "live_current_total": {
+        "name": "Total current"
+      },
+      "live_current_display": {
+        "name": "Display current"
+      },
+      "live_current_relay_1": {
+        "name": "Relay 1 current"
+      },
+      "live_current_relay_2": {
+        "name": "Relay 2 current"
+      },
+      "live_current_relay_3": {
+        "name": "Relay 3 current"
+      },
+      "live_current_relay_4": {
+        "name": "Relay 4 current"
+      },
+      "live_current_can_1": {
+        "name": "CAN port 1 current"
+      },
+      "live_current_can_2": {
+        "name": "CAN port 2 current"
+      },
+      "live_current_can_3": {
+        "name": "CAN port 3 current"
+      },
+      "live_current_can_4": {
+        "name": "CAN port 4 current"
+      },
+      "live_current_acc_1": {
+        "name": "AC sensor 1 current"
+      },
+      "live_current_acc_2": {
+        "name": "AC sensor 2 current"
+      },
+      "live_temperature_setpoint": {
+        "name": "Target temperature"
+      },
+      "live_temperature_tank": {
+        "name": "Tank temperature"
+      },
+      "live_temperature_mash": {
+        "name": "Mash temperature"
+      },
+      "live_temperature_return": {
+        "name": "Return temperature"
+      },
+      "live_temperature_hlt": {
+        "name": "HLT temperature"
+      },
+      "live_temperature_target": {
+        "name": "Target temperature"
+      },
+      "live_temperature_target_hlt": {
+        "name": "HLT target temperature"
+      },
+      "live_temperature_pump": {
+        "name": "Pump temperature"
+      },
+      "live_current_l1": {
+        "name": "L1 current"
+      },
+      "live_current_l2": {
+        "name": "L2 current"
+      },
+      "live_current_l3": {
+        "name": "L3 current"
+      },
+      "live_heater_percent": {
+        "name": "Heater power"
+      },
+      "live_pump1_percent": {
+        "name": "Tank pump speed"
+      },
+      "live_pump2_percent": {
+        "name": "Mash pump speed"
+      },
+      "live_heater_percentage": {
+        "name": "Heater power"
+      },
+      "live_pump_percentage": {
+        "name": "Pump speed"
+      },
+      "live_timer1_time": {
+        "name": "Timer 1 remaining"
+      },
+      "live_timer2_time": {
+        "name": "Timer 2 remaining"
+      },
+      "live_timer_time_seconds": {
+        "name": "Timer remaining"
+      },
+      "live_heater_control_mode": {
+        "name": "Heater mode"
+      },
+      "live_current_recipe_stage_main_stage": {
+        "name": "Recipe stage"
+      },
+      "live_current_recipe_stage_sub_stage": {
+        "name": "Recipe substage"
+      },
+      "live_current_recipe_stage_seconds_remaining": {
+        "name": "Recipe stage remaining"
+      },
+      "live_temperature_selected_sensor": {
+        "name": "Control probe index"
+      },
+      "system_recipe_recipe_name": {
+        "name": "Running recipe"
+      },
+      "live_active_temperature_sensor": {
+        "name": "Control probe index"
+      },
+      "live_current_window": {
+        "name": "Screen"
+      },
+      "live_active_ui_page": {
+        "name": "Screen"
+      },
+      "system_received_at": {
+        "name": "System data updated"
+      },
+      "batch_name": {
+        "name": "Active batch"
+      },
+      "last_seen_at": {
+        "name": "Last seen"
+      },
+      "live_received_at": {
+        "name": "Live readings updated"
+      }
+    },
+    "binary_sensor": {
+      "live_state_relay_1": {
+        "name": "Relay 1"
+      },
+      "live_state_relay_2": {
+        "name": "Relay 2"
+      },
+      "live_state_relay_3": {
+        "name": "Relay 3"
+      },
+      "live_state_relay_4": {
+        "name": "Relay 4"
+      },
+      "live_state_can_1": {
+        "name": "CAN port 1"
+      },
+      "live_state_can_2": {
+        "name": "CAN port 2"
+      },
+      "live_state_can_3": {
+        "name": "CAN port 3"
+      },
+      "live_state_can_4": {
+        "name": "CAN port 4"
+      },
+      "online": {
+        "name": "Cloud online"
+      },
+      "alarms": {
+        "name": "Active alarms"
+      },
+      "warnings": {
+        "name": "Active warnings"
+      },
+      "live_process_paused": {
+        "name": "Process paused"
+      },
+      "live_allow_gas_in": {
+        "name": "Gas intake allowed"
+      },
+      "live_agitator_enable": {
+        "name": "Agitator running"
+      },
+      "live_external_relay_state": {
+        "name": "External relay"
+      },
+      "system_qp_cc_enabled": {
+        "name": "Cold crash configured"
+      },
+      "live_heater_state": {
+        "name": "Heater switched on"
+      },
+      "live_current_recipe_stage_recipe_timer_is_running": {
+        "name": "Recipe timer running"
+      },
+      "live_hlt_state": {
+        "name": "HLT heater switched on"
+      },
+      "live_pump1_state": {
+        "name": "Tank pump running"
+      },
+      "live_pump2_state": {
+        "name": "Mash pump switched on"
+      },
+      "live_timer1_pause_state": {
+        "name": "Timer 1 stopped"
+      },
+      "live_timer2_pause_state": {
+        "name": "Timer 2 stopped"
+      },
+      "live_remote_control_enabled": {
+        "name": "Remote control enabled"
+      },
+      "live_pump_state": {
+        "name": "Pump switched on"
+      },
+      "live_timer_is_running": {
+        "name": "Timer running"
+      },
+      "live_remote_control_activated": {
+        "name": "Remote control active"
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "name": "Set target temperature"
+      },
+      "temperature_target": {
+        "name": "Set target temperature"
+      },
+      "pressure_setpoint": {
+        "name": "Set target pressure"
+      },
+      "density_manual_entry": {
+        "name": "Enter manual gravity"
+      },
+      "heater_percent": {
+        "name": "Set heater power"
+      },
+      "heater_percentage": {
+        "name": "Set heater power"
+      },
+      "pump1_percent": {
+        "name": "Set tank pump speed"
+      },
+      "pump2_percent": {
+        "name": "Set mash pump speed"
+      },
+      "pump_percentage": {
+        "name": "Set pump speed"
+      },
+      "timer1_time": {
+        "name": "Set timer 1"
+      },
+      "timer2_time": {
+        "name": "Set timer 2"
+      },
+      "timer_time_seconds": {
+        "name": "Set timer"
+      }
+    },
+    "switch": {
+      "allow_gas_in": {
+        "name": "Allow gas intake"
+      },
+      "heater_state": {
+        "name": "Heater control"
+      },
+      "pump1_state": {
+        "name": "Tank pump control"
+      },
+      "pump2_state": {
+        "name": "Mash pump control"
+      },
+      "pump_state": {
+        "name": "Pump control"
+      },
+      "timer1_pause_state": {
+        "name": "Pause timer 1"
+      },
+      "timer2_pause_state": {
+        "name": "Pause timer 2"
+      },
+      "timer_is_running": {
+        "name": "Run timer"
+      }
+    },
+    "select": {
+      "temperature_selected_sensor": {
+        "name": "Choose control probe",
+        "state": {
+          "tank": "Tank",
+          "mash": "Mash",
+          "return": "Return"
+        }
+      },
+      "active_temperature_sensor": {
+        "name": "Choose control probe",
+        "state": {
+          "tank": "Tank",
+          "pump": "Pump"
+        }
+      },
+      "heater_control_mode": {
+        "name": "Choose heater mode",
+        "state": {
+          "auto": "Automatic",
+          "mash": "Mash",
+          "boil": "Boil"
+        }
+      },
+      "legacy_heater_control_mode": {
+        "name": "Choose heater mode",
+        "state": {
+          "auto": "Automatic",
+          "mash": "Mash",
+          "manual": "Manual"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "control_disabled": {
+      "message": "Write access is disabled for this device."
+    },
+    "invalid_auth": {
+      "message": "The API token is invalid or expired."
+    },
+    "cannot_connect": {
+      "message": "Could not connect to Brewtools Cloud."
+    },
+    "permission_denied": {
+      "message": "The API token or account lacks permission to control this device."
+    },
+    "offline": {
+      "message": "Brewtools Cloud reports that the device is offline."
+    },
+    "command_unavailable": {
+      "message": "This setting is unavailable on the device."
+    },
+    "remote_disabled": {
+      "message": "Enable remote control on the device first."
+    },
+    "rate_limited": {
+      "message": "The API request limit was reached."
+    },
+    "invalid_value": {
+      "message": "The value does not fit configured limits or API requirements."
+    },
+    "mode_restricted": {
+      "message": "The current screen, mode or recipe stage does not allow this command."
+    },
+    "command_pending": {
+      "message": "An earlier command may still be pending. Check the device state before sending another."
+    },
+    "command_rejected": {
+      "message": "The device rejected the command. Check its screen and remote-control settings."
+    },
+    "command_unconfirmed": {
+      "message": "Delivery or acknowledgement is uncertain. Check the actual state before sending again."
+    },
+    "readback_failed": {
+      "message": "The device acknowledged the command, but its state could not be read."
+    },
+    "batch_not_found": {
+      "message": "The batch is unavailable."
+    },
+    "batch_target": {
+      "message": "Select exactly one system or saved batch."
+    },
+    "batch_changed": {
+      "message": "The active batch changed. Reload the notes."
+    },
+    "note_unconfirmed": {
+      "message": "Saving could not be verified. Reload the notes before trying again."
+    },
+    "analysis_agent": {
+      "message": "The selected AI agent is unavailable or can control devices."
+    }
+  },
+  "services": {
+    "list_batches": {
+      "name": "List saved batches",
+      "description": "List saved batches.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools integration",
+          "description": "Brewtools integration."
+        },
+        "page": {
+          "name": "Page",
+          "description": "Page."
+        }
+      }
+    },
+    "get_batch": {
+      "name": "Get batch details",
+      "description": "Get batch details.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools integration",
+          "description": "Brewtools integration."
+        },
+        "batch_id": {
+          "name": "Batch ID",
+          "description": "Batch ID."
+        }
+      }
+    },
+    "get_batch_notes": {
+      "name": "Get batch notes",
+      "description": "Get batch notes.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools integration",
+          "description": "Brewtools integration."
+        },
+        "batch_id": {
+          "name": "Batch ID",
+          "description": "Batch ID."
+        },
+        "system_id": {
+          "name": "System ID",
+          "description": "System ID."
+        }
+      }
+    },
+    "add_batch_note": {
+      "name": "Add a batch note",
+      "description": "Add a batch note.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools integration",
+          "description": "Brewtools integration."
+        },
+        "batch_id": {
+          "name": "Batch ID",
+          "description": "Batch ID."
+        },
+        "system_id": {
+          "name": "System ID",
+          "description": "System ID."
+        },
+        "run_id": {
+          "name": "Active run ID",
+          "description": "Active run ID."
+        },
+        "text": {
+          "name": "Note",
+          "description": "Note."
+        }
+      }
+    },
+    "get_batch_history": {
+      "name": "Get Brewtools run history",
+      "description": "Get Brewtools run history.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools integration",
+          "description": "Brewtools integration."
+        },
+        "batch_id": {
+          "name": "Batch ID",
+          "description": "Batch ID."
+        },
+        "system_id": {
+          "name": "System ID",
+          "description": "System ID."
+        }
+      }
+    },
+    "analyze_fermentation": {
+      "name": "Analyze fermentation",
+      "description": "Analyze fermentation.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools integration",
+          "description": "Brewtools integration."
+        },
+        "system_id": {
+          "name": "System ID",
+          "description": "System ID."
+        },
+        "original_gravity": {
+          "name": "Original gravity in SG",
+          "description": "Original gravity in SG."
+        },
+        "agent_id": {
+          "name": "AI agent without device control",
+          "description": "AI agent without device control."
+        }
+      }
+    }
+  }
+}

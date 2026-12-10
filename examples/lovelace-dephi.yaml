@@ -1,0 +1,10 @@
+title: DEPHI Brewery
+views:
+  - title: Brauerei
+    path: brauerei
+    type: panel
+    cards:
+      - type: custom:dephi-brewery-card
+        allow_controls: true
+        # Optional: system_id für das Gerät eintragen, das beim Öffnen vorausgewählt wird.
+

@@ -1,0 +1,618 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Brewtools Cloud",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-Schlüssel erneuern",
+        "description": "Gib einen neuen Schlüssel für dasselbe Brewtools-Konto ein.",
+        "data": {
+          "api_key": "Neuer API-Schlüssel"
+        }
+      },
+      "reconfigure": {
+        "title": "API-Schlüssel ändern",
+        "description": "Gib einen neuen Schlüssel für dasselbe Brewtools-Konto ein.",
+        "data": {
+          "api_key": "Neuer API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Der API-Schlüssel ist ungültig oder hat keinen Zugriff.",
+      "cannot_connect": "Brewtools Cloud konnte nicht erreicht werden.",
+      "rate_limited": "Das API-Anfragelimit wurde erreicht."
+    },
+    "abort": {
+      "already_configured": "Brewtools Cloud ist bereits eingerichtet.",
+      "reauth_successful": "Der API-Schlüssel wurde aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Brewtools-Cloud-Optionen",
+        "menu_options": {
+          "polling": "Abfrageintervalle",
+          "choose_system": "Schreibzugriff pro Gerät"
+        }
+      },
+      "choose_system": {
+        "title": "Gerät auswählen",
+        "data": {
+          "system_id": "Gerät"
+        }
+      },
+      "control": {
+        "title": "Schreibzugriff für das Gerät",
+        "description": "Trage die Betriebsgrenzen für dieses Gerät ein, bevor du den Schreibzugriff freigibst.",
+        "data": {
+          "enabled": "Schreibzugriff freigeben",
+          "temperature_min": "Minimale Solltemperatur",
+          "temperature_max": "Maximale Solltemperatur",
+          "pressure_min": "Minimaler Solldruck",
+          "pressure_max": "Maximaler Solldruck"
+        }
+      },
+      "polling": {
+        "title": "Abfrageintervalle",
+        "data": {
+          "fcs_interval": "FCS online (Sekunden)",
+          "btos_active_interval": "BTOS aktiv (Sekunden)",
+          "idle_interval": "BTOS inaktiv, offline und Gerätesuche (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "bounds_required": "Trage alle Betriebsgrenzen ein, bevor du den Schreibzugriff freigibst.",
+      "bounds_order": "Der Mindestwert darf den zugehörigen Höchstwert nicht überschreiten."
+    },
+    "abort": {
+      "no_systems": "Derzeit ist kein kompatibles Gerät verfügbar."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "live_temperature_selected_sensor_value": {
+        "name": "Regeltemperatur"
+      },
+      "live_temperature_1": {
+        "name": "Temperaturfühler 1"
+      },
+      "live_temperature_2": {
+        "name": "Temperaturfühler 2"
+      },
+      "live_temperature_density_sensor": {
+        "name": "Dichtesensortemperatur"
+      },
+      "live_pressure": {
+        "name": "Tankdruck"
+      },
+      "live_pressure_setpoint": {
+        "name": "Solldruck"
+      },
+      "live_density_value": {
+        "name": "Dichte (SG)"
+      },
+      "live_density_manual_entry": {
+        "name": "Manuelle Dichte (SG)"
+      },
+      "live_temperature_selected_sensor_idx": {
+        "name": "Index des Regelfühlers"
+      },
+      "live_state_relay_4_polarity": {
+        "name": "Relaispolarität"
+      },
+      "system_qp_current_step": {
+        "name": "Gärphase"
+      },
+      "system_qp_total_steps": {
+        "name": "Anzahl Gärphasen"
+      },
+      "live_calculated_tank_volume": {
+        "name": "Tankvolumen"
+      },
+      "live_agitator_rpm": {
+        "name": "Rührwerkdrehzahl"
+      },
+      "system_qp_elapsed_hours": {
+        "name": "Vergangene Gärzeit"
+      },
+      "system_qp_total_time_hours": {
+        "name": "Geplante Gärdauer"
+      },
+      "system_firmware_package_version": {
+        "name": "Firmwareversion"
+      },
+      "live_current_total": {
+        "name": "Gesamtstrom"
+      },
+      "live_current_display": {
+        "name": "Displaystrom"
+      },
+      "live_current_relay_1": {
+        "name": "Strom Relais 1"
+      },
+      "live_current_relay_2": {
+        "name": "Strom Relais 2"
+      },
+      "live_current_relay_3": {
+        "name": "Strom Relais 3"
+      },
+      "live_current_relay_4": {
+        "name": "Strom Relais 4"
+      },
+      "live_current_can_1": {
+        "name": "Strom CAN-Port 1"
+      },
+      "live_current_can_2": {
+        "name": "Strom CAN-Port 2"
+      },
+      "live_current_can_3": {
+        "name": "Strom CAN-Port 3"
+      },
+      "live_current_can_4": {
+        "name": "Strom CAN-Port 4"
+      },
+      "live_current_acc_1": {
+        "name": "Strom AC-Sensor 1"
+      },
+      "live_current_acc_2": {
+        "name": "Strom AC-Sensor 2"
+      },
+      "live_temperature_setpoint": {
+        "name": "Solltemperatur"
+      },
+      "live_temperature_tank": {
+        "name": "Kesseltemperatur"
+      },
+      "live_temperature_mash": {
+        "name": "Maischetemperatur"
+      },
+      "live_temperature_return": {
+        "name": "Rücklauftemperatur"
+      },
+      "live_temperature_hlt": {
+        "name": "HLT-Temperatur"
+      },
+      "live_temperature_target": {
+        "name": "Solltemperatur"
+      },
+      "live_temperature_target_hlt": {
+        "name": "HLT-Solltemperatur"
+      },
+      "live_temperature_pump": {
+        "name": "Pumpentemperatur"
+      },
+      "live_current_l1": {
+        "name": "Strom L1"
+      },
+      "live_current_l2": {
+        "name": "Strom L2"
+      },
+      "live_current_l3": {
+        "name": "Strom L3"
+      },
+      "live_heater_percent": {
+        "name": "Heizleistung"
+      },
+      "live_pump1_percent": {
+        "name": "Tankpumpendrehzahl"
+      },
+      "live_pump2_percent": {
+        "name": "Maischepumpendrehzahl"
+      },
+      "live_heater_percentage": {
+        "name": "Heizleistung"
+      },
+      "live_pump_percentage": {
+        "name": "Pumpendrehzahl"
+      },
+      "live_timer1_time": {
+        "name": "Restzeit Timer 1"
+      },
+      "live_timer2_time": {
+        "name": "Restzeit Timer 2"
+      },
+      "live_timer_time_seconds": {
+        "name": "Restzeit Timer"
+      },
+      "live_heater_control_mode": {
+        "name": "Heizmodus"
+      },
+      "live_current_recipe_stage_main_stage": {
+        "name": "Rezeptphase"
+      },
+      "live_current_recipe_stage_sub_stage": {
+        "name": "Rezeptunterphase"
+      },
+      "live_current_recipe_stage_seconds_remaining": {
+        "name": "Restzeit Rezeptphase"
+      },
+      "live_temperature_selected_sensor": {
+        "name": "Index des Regelfühlers"
+      },
+      "system_recipe_recipe_name": {
+        "name": "Laufendes Rezept"
+      },
+      "live_active_temperature_sensor": {
+        "name": "Index des Regelfühlers"
+      },
+      "live_current_window": {
+        "name": "Bildschirm"
+      },
+      "live_active_ui_page": {
+        "name": "Bildschirm"
+      },
+      "system_received_at": {
+        "name": "Letzte Systemdaten"
+      },
+      "batch_name": {
+        "name": "Aktiver Sud"
+      },
+      "last_seen_at": {
+        "name": "Zuletzt gesehen"
+      },
+      "live_received_at": {
+        "name": "Letzte Live-Messung"
+      }
+    },
+    "binary_sensor": {
+      "live_state_relay_1": {
+        "name": "Relais 1"
+      },
+      "live_state_relay_2": {
+        "name": "Relais 2"
+      },
+      "live_state_relay_3": {
+        "name": "Relais 3"
+      },
+      "live_state_relay_4": {
+        "name": "Relais 4"
+      },
+      "live_state_can_1": {
+        "name": "CAN-Port 1"
+      },
+      "live_state_can_2": {
+        "name": "CAN-Port 2"
+      },
+      "live_state_can_3": {
+        "name": "CAN-Port 3"
+      },
+      "live_state_can_4": {
+        "name": "CAN-Port 4"
+      },
+      "online": {
+        "name": "Cloud-Online-Status"
+      },
+      "alarms": {
+        "name": "Aktive Alarme"
+      },
+      "warnings": {
+        "name": "Aktive Warnungen"
+      },
+      "live_process_paused": {
+        "name": "Prozess pausiert"
+      },
+      "live_allow_gas_in": {
+        "name": "CO₂-Zufuhr freigegeben"
+      },
+      "live_agitator_enable": {
+        "name": "Rührwerk läuft"
+      },
+      "live_external_relay_state": {
+        "name": "Externes Relais"
+      },
+      "system_qp_cc_enabled": {
+        "name": "Cold Crash vorgesehen"
+      },
+      "live_heater_state": {
+        "name": "Heizung eingeschaltet"
+      },
+      "live_current_recipe_stage_recipe_timer_is_running": {
+        "name": "Rezepttimer läuft"
+      },
+      "live_hlt_state": {
+        "name": "HLT-Heizung eingeschaltet"
+      },
+      "live_pump1_state": {
+        "name": "Tankpumpe läuft"
+      },
+      "live_pump2_state": {
+        "name": "Maischepumpe eingeschaltet"
+      },
+      "live_timer1_pause_state": {
+        "name": "Timer 1 steht"
+      },
+      "live_timer2_pause_state": {
+        "name": "Timer 2 steht"
+      },
+      "live_remote_control_enabled": {
+        "name": "Fernsteuerung freigegeben"
+      },
+      "live_pump_state": {
+        "name": "Pumpe eingeschaltet"
+      },
+      "live_timer_is_running": {
+        "name": "Timer läuft"
+      },
+      "live_remote_control_activated": {
+        "name": "Fernsteuerung aktiv"
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "name": "Solltemperatur einstellen"
+      },
+      "temperature_target": {
+        "name": "Solltemperatur einstellen"
+      },
+      "pressure_setpoint": {
+        "name": "Solldruck einstellen"
+      },
+      "density_manual_entry": {
+        "name": "Dichte eingeben"
+      },
+      "heater_percent": {
+        "name": "Heizleistung einstellen"
+      },
+      "heater_percentage": {
+        "name": "Heizleistung einstellen"
+      },
+      "pump1_percent": {
+        "name": "Tankpumpendrehzahl einstellen"
+      },
+      "pump2_percent": {
+        "name": "Maischepumpendrehzahl einstellen"
+      },
+      "pump_percentage": {
+        "name": "Pumpendrehzahl einstellen"
+      },
+      "timer1_time": {
+        "name": "Timer 1 einstellen"
+      },
+      "timer2_time": {
+        "name": "Timer 2 einstellen"
+      },
+      "timer_time_seconds": {
+        "name": "Timer einstellen"
+      }
+    },
+    "switch": {
+      "allow_gas_in": {
+        "name": "CO₂-Zufuhr freigeben"
+      },
+      "heater_state": {
+        "name": "Heizung schalten"
+      },
+      "pump1_state": {
+        "name": "Tankpumpe schalten"
+      },
+      "pump2_state": {
+        "name": "Maischepumpe schalten"
+      },
+      "pump_state": {
+        "name": "Pumpe schalten"
+      },
+      "timer1_pause_state": {
+        "name": "Timer 1 pausieren"
+      },
+      "timer2_pause_state": {
+        "name": "Timer 2 pausieren"
+      },
+      "timer_is_running": {
+        "name": "Timer starten oder pausieren"
+      }
+    },
+    "select": {
+      "temperature_selected_sensor": {
+        "name": "Regelfühler auswählen",
+        "state": {
+          "tank": "Kessel",
+          "mash": "Maische",
+          "return": "Rücklauf"
+        }
+      },
+      "active_temperature_sensor": {
+        "name": "Regelfühler auswählen",
+        "state": {
+          "tank": "Kessel",
+          "pump": "Pumpe"
+        }
+      },
+      "heater_control_mode": {
+        "name": "Heizmodus auswählen",
+        "state": {
+          "auto": "Automatik",
+          "mash": "Maische",
+          "boil": "Kochen"
+        }
+      },
+      "legacy_heater_control_mode": {
+        "name": "Heizmodus auswählen",
+        "state": {
+          "auto": "Automatik",
+          "mash": "Maische",
+          "manual": "Manuell"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "control_disabled": {
+      "message": "Der Schreibzugriff für dieses Gerät ist deaktiviert."
+    },
+    "invalid_auth": {
+      "message": "Der API-Schlüssel ist ungültig oder abgelaufen."
+    },
+    "cannot_connect": {
+      "message": "Brewtools Cloud konnte nicht erreicht werden."
+    },
+    "permission_denied": {
+      "message": "API-Schlüssel oder Konto haben keine Berechtigung zur Gerätesteuerung."
+    },
+    "offline": {
+      "message": "Brewtools Cloud meldet das Gerät als offline."
+    },
+    "command_unavailable": {
+      "message": "Diese Einstellung ist am Gerät nicht verfügbar."
+    },
+    "remote_disabled": {
+      "message": "Aktiviere zuerst die Fernsteuerung am Gerät."
+    },
+    "rate_limited": {
+      "message": "Das API-Anfragelimit wurde erreicht."
+    },
+    "invalid_value": {
+      "message": "Der Wert liegt außerhalb der Anlagengrenzen oder entspricht den API-Vorgaben nicht."
+    },
+    "mode_restricted": {
+      "message": "Der aktuelle Bildschirm, Betriebsmodus oder Rezeptabschnitt erlaubt diesen Befehl nicht."
+    },
+    "command_pending": {
+      "message": "Ein früherer Befehl ist möglicherweise offen. Prüfe den Gerätezustand vor dem nächsten Befehl."
+    },
+    "command_rejected": {
+      "message": "Das Gerät hat den Befehl abgelehnt. Prüfe Bildschirm und Fernsteuerungsfreigabe am Gerät."
+    },
+    "command_unconfirmed": {
+      "message": "Zustellung oder Bestätigung ist unklar. Prüfe den tatsächlichen Gerätezustand vor einem erneuten Senden."
+    },
+    "readback_failed": {
+      "message": "Das Gerät hat den Befehl bestätigt, aber sein Zustand konnte nicht gelesen werden."
+    },
+    "batch_not_found": {
+      "message": "Der Sud ist nicht verfügbar."
+    },
+    "batch_target": {
+      "message": "Wähle genau ein System oder einen gespeicherten Sud."
+    },
+    "batch_changed": {
+      "message": "Der aktive Sud hat gewechselt. Lade die Notizen neu."
+    },
+    "note_unconfirmed": {
+      "message": "Die Speicherung ist unklar. Lade die Notizen vor einem weiteren Versuch neu."
+    },
+    "analysis_agent": {
+      "message": "Der gewählte KI-Agent ist nicht verfügbar oder darf Geräte steuern."
+    }
+  },
+  "services": {
+    "list_batches": {
+      "name": "Sudarchiv laden",
+      "description": "Sudarchiv laden.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools-Integration",
+          "description": "Brewtools-Integration."
+        },
+        "page": {
+          "name": "Seite",
+          "description": "Seite."
+        }
+      }
+    },
+    "get_batch": {
+      "name": "Suddetails laden",
+      "description": "Suddetails laden.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools-Integration",
+          "description": "Brewtools-Integration."
+        },
+        "batch_id": {
+          "name": "Sudnummer",
+          "description": "Sudnummer."
+        }
+      }
+    },
+    "get_batch_notes": {
+      "name": "Sudnotizen laden",
+      "description": "Sudnotizen laden.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools-Integration",
+          "description": "Brewtools-Integration."
+        },
+        "batch_id": {
+          "name": "Sudnummer",
+          "description": "Sudnummer."
+        },
+        "system_id": {
+          "name": "Systemnummer",
+          "description": "Systemnummer."
+        }
+      }
+    },
+    "add_batch_note": {
+      "name": "Sudnotiz speichern",
+      "description": "Sudnotiz speichern.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools-Integration",
+          "description": "Brewtools-Integration."
+        },
+        "batch_id": {
+          "name": "Sudnummer",
+          "description": "Sudnummer."
+        },
+        "system_id": {
+          "name": "Systemnummer",
+          "description": "Systemnummer."
+        },
+        "run_id": {
+          "name": "Aktiver Durchlauf",
+          "description": "Aktiver Durchlauf."
+        },
+        "text": {
+          "name": "Notiz",
+          "description": "Notiz."
+        }
+      }
+    },
+    "get_batch_history": {
+      "name": "Brewtools-Messverlauf laden",
+      "description": "Brewtools-Messverlauf laden.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools-Integration",
+          "description": "Brewtools-Integration."
+        },
+        "batch_id": {
+          "name": "Sudnummer",
+          "description": "Sudnummer."
+        },
+        "system_id": {
+          "name": "Systemnummer",
+          "description": "Systemnummer."
+        }
+      }
+    },
+    "analyze_fermentation": {
+      "name": "Gärung auswerten",
+      "description": "Gärung auswerten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Brewtools-Integration",
+          "description": "Brewtools-Integration."
+        },
+        "system_id": {
+          "name": "Systemnummer",
+          "description": "Systemnummer."
+        },
+        "original_gravity": {
+          "name": "Stammwürze in SG",
+          "description": "Stammwürze in SG."
+        },
+        "agent_id": {
+          "name": "KI-Agent ohne Gerätesteuerung",
+          "description": "KI-Agent ohne Gerätesteuerung."
+        }
+      }
+    }
+  }
+}
