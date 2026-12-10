@@ -4,7 +4,6 @@ import json
 
 import probatio
 
-from homeassistant.components.conversation import ConversationEntityFeature
 from homeassistant.const import ATTR_CONFIG_ENTRY_ID
 from homeassistant.core import SupportsResponse, callback
 from homeassistant.exceptions import ServiceValidationError, Unauthorized
@@ -110,7 +109,7 @@ def async_setup_services(hass):
         agent = hass.states.get(agent_id)
         # ConversationEntityFeature.CONTROL is bit 1. Do not involve a control-capable agent.
         if (agent is None or not agent_id.startswith("conversation.")
-                or agent.state == "unavailable" or agent.attributes.get("supported_features", 0) & ConversationEntityFeature.CONTROL):
+                or agent.state == "unavailable" or agent.attributes.get("supported_features", 0) & 1):
             raise fail("analysis_agent")
         prompt = (
             "Schreibe eine kurze, vorsichtige Zusammenfassung auf Deutsch für eine Brauerei. "

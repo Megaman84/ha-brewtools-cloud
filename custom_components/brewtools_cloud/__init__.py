@@ -4,12 +4,15 @@ from collections import defaultdict
 import asyncio
 
 from homeassistant.const import Platform
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import BrewtoolsApi, RateLimit
 from .batch_services import async_setup_services
 from .const import DOMAIN
 from .coordinator import BrewtoolsCoordinator
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 PLATFORMS = (Platform.SENSOR, Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SWITCH, Platform.SELECT)
 

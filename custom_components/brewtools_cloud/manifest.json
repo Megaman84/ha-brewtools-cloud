@@ -1,13 +1,13 @@
 {
+  "domain": "brewtools_cloud",
+  "name": "Brewtools Cloud",
   "codeowners": [
     "@Megaman84"
   ],
   "config_flow": true,
   "documentation": "https://github.com/Megaman84/ha-brewtools-cloud",
-  "domain": "brewtools_cloud",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Megaman84/ha-brewtools-cloud/issues",
-  "name": "Brewtools Cloud",
   "version": "0.5.0"
 }

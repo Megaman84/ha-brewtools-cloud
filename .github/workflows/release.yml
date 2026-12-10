@@ -1,0 +1,37 @@
+name: Publish Brewtools Cloud 0.5.0
+on:
+  workflow_run:
+    workflows: ["Tests", "Validate marketplace integration"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: publish-0-5-0
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - name: Publish after both workflows succeed
+        shell: bash
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$REPOSITORY/branches/main" --jq .commit.sha)
+          if [[ "$current" != "$HEAD_SHA" ]]; then exit 0; fi
+          version=$(gh api "repos/$REPOSITORY/contents/custom_components/brewtools_cloud/manifest.json?ref=$HEAD_SHA" --jq .content | base64 -d | jq -r .version)
+          if [[ "$version" != "0.5.0" ]]; then exit 0; fi
+          runs=$(gh api "repos/$REPOSITORY/actions/runs?head_sha=$HEAD_SHA&event=push" --jq .workflow_runs)
+          if ! jq -e 'any(.[]; .name == "Tests" and .conclusion == "success") and any(.[]; .name == "Validate marketplace integration" and .conclusion == "success")' <<<"$runs" > /dev/null; then
+            echo "Both validation workflows must succeed on this commit."
+            exit 0
+          fi
+          if gh release view v0.5.0 --repo "$REPOSITORY" > /dev/null 2>&1; then exit 0; fi
+          gh release create v0.5.0 --repo "$REPOSITORY" --target "$HEAD_SHA" --title "Brewtools Cloud 0.5.0" --generate-notes
+

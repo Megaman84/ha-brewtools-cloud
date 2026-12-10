@@ -25,7 +25,9 @@ def main():
         codeowners=[f"@{args.maintainer}"], documentation=repository,
         issue_tracker=f"{repository}/issues",
     )
-    manifest.write_text(json.dumps(values, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    first = ("domain", "name")
+    ordered = {key: values[key] for key in (*first, *sorted(values.keys() - set(first)))}
+    manifest.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
