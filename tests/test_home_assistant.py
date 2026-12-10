@@ -31,7 +31,7 @@ async def test_lifecycle_and_dynamic_discovery(hass):
         probe = registry.async_get_entity_id("sensor", DOMAIN, "123_live_temperature_1")
         assert probe is not None
         assert float(hass.states.get(probe).state) == 19
-        assert dr.async_get(hass).async_get_device(identifiers={(DOMAIN, "123")})
+        assert dr.async_get(hass).async_get_device_by_identifier((DOMAIN, "123"), entry.entry_id)
 
         api.systems.return_value.append({"id": 124, "type": "fcs-fermentation"})
         coordinator._next_discovery = 0
